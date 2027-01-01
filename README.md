@@ -11,6 +11,10 @@ This project is a **BepInEx 6 (IL2CPP)** plugin + helper scripts inspired by [Lu
 > * *Maou Karin-chan RPG X* (魔王カリンちゃんRPG X) is developed by **Think & Feel** and published by **EXNOA / DMM GAMES / FANZA GAMES**. All rights to the game, its characters, artwork, scripts, and audio belong solely to their respective owners.
 > * **This project is strictly non-commercial — I take no profit from it.** No game binaries, assets, bundles, catalogs, or copyrighted game data are distributed in this repository. You must use your own legally installed copy of the game.
 
+### Preview
+
+![Maou Karin-chan RPGX Story Viewer](docs/preview_menu.png)
+
 ---
 
 ## Features
@@ -47,18 +51,22 @@ This project is a **BepInEx 6 (IL2CPP)** plugin + helper scripts inspired by [Lu
 
 ## Installation (Users)
 
-1. *(Recommended)* Copy your `karinrpgx` game folder to a separate folder (e.g. `KarinOffline\`) so your main live-service installation stays untouched.
+You can use this viewer in two ways:
+* **Quick Mode (existing live install):** Just install BepInEx 6 BE IL2CPP into your existing `karinrpgx` folder and drop `KarinStoryViewer.dll` into `BepInEx\plugins\`. Press **`F9`** in-game — works immediately.
+* **Portable Offline Mode (recommended, EoS-proof):** Follow the steps below on a separate copy of the game folder so your live install stays untouched and all bundles/catalogs are archived locally.
+
+### Step-by-Step Portable Offline Setup
+
+1. Copy your `karinrpgx` game folder to a separate folder (e.g. `KarinOffline\`) so your main live-service installation stays untouched.
 2. Download the latest **`BepInEx-Unity.IL2CPP-win-x64-*.zip`** from [builds.bepinex.dev](https://builds.bepinex.dev/projects/bepinex_be) and extract it into your `KarinOffline\` folder (next to `karinrpgx.exe`).
 3. Launch `karinrpgx.exe` once and wait ~30–60 seconds for BepInEx to generate `BepInEx\interop\`, then close it.
 4. Download the latest release zip from the **Releases** tab and extract it into `KarinOffline\` (this places `KarinStoryViewer.dll` into `BepInEx\plugins\` and the helper scripts in the root folder).
-5. *(For portable offline mode)* Copy your latest `catalog_*.json` from `%USERPROFILE%\AppData\LocalLow\EXNOA\maokarinx_ap\com.unity.addressables\` into `KarinOffline\karinrpgx_Data\StreamingAssets\aa\catalog.json`, or simply run **`Sync_From_Live_Game.bat`**.
+5. Run **`Sync_From_Live_Game.bat`** — this automatically copies your latest `catalog_*.json` into `StreamingAssets\aa\catalog.json`, patches `settings.json` via `setup_offline_catalog.py` for portable offline loading, downloads all missing bundles into `Caches\`, and extracts Japanese scene titles.
 6. Run **`Launch_Offline_Viewer.bat`** (or `karinrpgx.exe`) and press **`F9`**!
 
-### Archiving All Bundles for 100% Offline Play
-Run **`Download_All_Offline_Bundles.bat`** while the game's CDN is online. It downloads all uncached bundles from your `catalog.json` directly into `karinrpgx_Data\Caches\` using Unity's native `__data` + `__info` cache layout, then run `python extract_all_titles.py` to populate Japanese titles in `BepInEx\config\KarinStoryViewer_Titles.json`.
-
-### Syncing After Live-Game Updates
-After updating your live game via DMM Game Player, run **`Sync_From_Live_Game.bat`** inside `KarinOffline\`. It copies the latest `catalog_*.json`, downloads only newly added bundles, and updates Japanese titles without touching your reading history or settings.
+### Archiving All Bundles / Syncing After Live-Game Updates
+* **`Download_All_Offline_Bundles.bat`:** Downloads any remaining uncached bundles from your local `catalog.json` directly into `karinrpgx_Data\Caches\` using Unity's native `__data` + `__info` cache layout (12 threads, resumable).
+* **`Sync_From_Live_Game.bat`:** After updating your live game via DMM Game Player, run this inside `KarinOffline\`. It copies the latest `catalog_*.json`, ensures `settings.json` stays configured for offline mode, downloads only newly added bundles, and extracts any new Japanese titles without touching your reading history or settings.
 
 ---
 
