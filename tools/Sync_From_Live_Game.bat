@@ -3,7 +3,7 @@ setlocal enabledelayedexpansion
 cd /d "%~dp0"
 
 echo ============================================================
-echo   Sync KarinOffline Catalog & New Bundles from Live Game
+echo   Sync KarinOffline Catalog ^& New Bundles from Live Game
 echo ============================================================
 
 set "LIVE_ADDR=%USERPROFILE%\AppData\LocalLow\EXNOA\maokarinx_ap\com.unity.addressables"
@@ -28,6 +28,9 @@ exit /b 1
 :found_cat
 echo Copying latest catalog: %LATEST_CAT%
 copy /Y "%LIVE_ADDR%\%LATEST_CAT%" "%OFFLINE_AA%\catalog.json" >nul
+echo.
+echo Patching settings.json for portable offline catalog loading...
+python setup_offline_catalog.py
 echo.
 echo Downloading any newly added bundles...
 python download_missing_bundles.py --workers 12
